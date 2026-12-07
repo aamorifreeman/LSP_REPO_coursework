@@ -1,0 +1,6 @@
+# Question 3 — Design evaluation
+
+- **Low cohesion.** `processReservation()` determines prices, formats a console confirmation, appends a record to a file, reports a simulated notification, and prints a timestamp. Changes to pricing policy, storage format, or confirmation output all require editing the same method.
+- **Weak encapsulation.** The six public fields expose the reservation request as mutable processor state. A caller populates the request by setting individual fields and can change those fields at any time. The processor serves both as the holder of a particular reservation and as the service that processes it.
+- **Pricing policy is embedded in the workflow.** The branches over `facilityType` and `requesterType` put two independent pricing rules inside the orchestrating method. Adding a facility or a discount requires touching the workflow even though its steps are the same.
+- **Tight coupling to storage and output.** `processReservation()` constructs a `FileWriter` for `reservations.txt` and calls `System.out` directly for confirmations, notifications, and timestamps. The workflow owns those concrete choices, so replacing file storage or console output involves editing reservation processing itself.
